@@ -1,0 +1,1510 @@
+\documentclass{publmathdeb}
+% A4 page for review. Omit the next line for the journal trim size.
+\usepackage[a4paper,hmargin=29mm,vmargin=27mm,headsep=15pt]{geometry}
+% https://publi.math.unideb.hu/publmathdeb.cls
+% Other dependencies are distributed by TeX Live. CTAN package pages:
+% https://ctan.org/pkg/geometry     https://ctan.org/pkg/amsmath
+% https://ctan.org/pkg/amsfonts     https://ctan.org/pkg/booktabs
+% https://ctan.org/pkg/microtype    https://ctan.org/pkg/xurl
+% https://ctan.org/pkg/hyperref     https://ctan.org/pkg/pdftex
+\usepackage{amsmath,amssymb,booktabs,microtype,xurl}
+\usepackage[hidelinks,pdfauthor={Haohe Chen},pdftitle={Sharp list sizes for integer sources of a cycle potential}]{hyperref}
+\input glyphtounicode
+% https://ctan.org/pkg/latex-lab
+\input glyphtounicode-cmex.tex
+\pdfgentounicode=1
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\step}[1]{\par\smallskip\noindent\textit{#1.}\enspace\ignorespaces}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Lc}{\mathcal L}
+\newcommand{\listmax}{\mathcal M}
+\newcommand{\cyc}[1]{\Z/#1\Z}
+\newcommand{\res}[2]{[#1]_{#2}}
+\newcommand{\nn}[1]{\lVert #1\rVert_\infty}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title[List sizes for cycle potentials]{Sharp list sizes for integer sources of a cycle potential}
+\author{Haohe Chen}
+\address{Haohe Chen\\Independent Researcher, Shanghai 200336, China}
+\email{xiaochh2020@163.com}
+\urladdr[ORCID]{https://orcid.org/0009-0007-5511-6050}
+\subjclass{Primary 11B75. Secondary 05C50, 52B20, 94B35}
+\keywords{Cycle Laplacian, integer sources, residue classes, list decoding, lattice points}
+\begin{document}
+\begin{abstract}
+We count nonnegative integer sources of fixed mass compatible with a noisy cycle potential up to a constant. On an $n$-cycle, the maximum over masses and errors below $1/4$ is five if $5\mid n$, four if $7\mid n$ but $5\nmid n$, and three otherwise. Over all orders and masses the largest list grows as $(1-2e)^{-3}$ as the error $e$ approaches $1/2$ from below. At $1/2$ the two largest sizes on an $n$-cycle differ by $2^{n-3}$. We also determine when the subcritical bound $n^2$ is attained and give a sharp staircase formula within a fixed residue class.
+\end{abstract}
+\maketitle
+
+\section{An arithmetic list-size problem}\label{sec:inv}
+A second difference recovers the source of a discrete Poisson potential on a cycle. An unknown additive constant does not affect that calculation, but measurement errors can change the second differences. How many nonnegative integer sources of the same mass can explain one observation? Even when the cycle is very long, at small errors only a few explanations can coexist.
+
+Let $n\ge3$, $C_n=\cyc n$ and $\res{t}{n}$ be the least nonnegative representative of $t$. Write $\mathbf e_i$ for the unit vector at site $i$. A load is $x\in\N^{C_n}$, allowing zero, with prescribed mass $K=\sum_i x_i$. Define the scan and the positive cycle Laplacian by
+\begin{equation}
+ A_h=\frac{h(n-h)}2,\qquad Z_j(x)=\frac1n\sum_i x_i A_{\res{i-j}{n}},
+ \qquad (\Lc v)_i=2v_i-v_{i-1}-v_{i+1}.
+ \label{eq:iz}
+\end{equation}
+The kernel $A_h/n$ is half the effective resistance at separation $h$ on the unit cycle. The normalized scan $Z$ solves a discrete Poisson equation with zero-sum right-hand side, as shown in \eqref{eq:ilap}.
+
+For $z\in\Q^{C_n}$ and $e\in\Q_{\ge0}$ define the unknown-offset list
+\begin{equation}
+ \mathcal A_K(z,e)=
+ \left\{x\in\N^{C_n}:\ \sum_i x_i=K,\quad
+     \exists c\in\Q,\ \nn{Z(x)+c\one-z}\le e\right\}.
+ \label{eq:list}
+\end{equation}
+Each candidate may use its own offset. The calibrated list fixes $c=0$. Sites are labeled, so rotations generally count separately. Write $\listmax(n,K,e)=\max_z|\mathcal A_K(z,e)|$. Throughout, observations, offsets and error bounds are rational.
+
+For example, put one unit at each of two sites at distance two on a five-cycle. The five rotations have scans given by cyclic shifts of $(3,4,3,5,5)/5$, so all five fit the constant observation $4/5$ at error $1/5$, even with calibration. Can a longer cycle have six explanations? Adding sites makes more residue classes available, but the requirement that all fits share the same data constrains which classes can occur together.
+
+Our first result tests whether at least $k$ sources can fit, at any prescribed mass and error below $1/4$. Table~\ref{tab:price} gives the mass $c_m(k)$ per period. The period repeats $d$ times around the cycle.
+
+
+\begin{theorem}[Exact list-size test]\label{th:main}
+Suppose $0\le e<1/4$ and $K\ge0$. One candidate is always attainable. For $k\ge2$, the condition $\listmax(n,K,e)\ge k$ holds exactly when some factorization $n=md$, $m\ge2$, $d\ge1$, satisfies
+\begin{equation}
+ e\ge e_m:=\frac{m-1}{4m},\qquad K\ge d\,c_m(k),
+ \label{eq:reach}
+\end{equation}
+with a finite entry in Table~\ref{tab:price}. The same test holds for the maximum over calibrated lists. At $K=n$ and $e=e_n$ it gives the largest value over all budgets and all errors below $1/4$,
+\begin{equation}
+ \max_{\substack{K\in\N\\0\le e<1/4}}\listmax(n,K,e)=
+ \begin{cases}
+ 5,&5\mid n,\\
+ 4,&5\nmid n,\ 7\mid n,\\
+ 3,&5\nmid n,\ 7\nmid n .
+ \end{cases}
+ \label{eq:peak}
+\end{equation}
+A list of length $n$ occurs in this range exactly for $n=3$ or $5$.
+\end{theorem}
+\begin{table}[htbp]\centering
+\caption{Minimum mass per repetition in the test for at least $k$ simultaneous fits. A dash is an infinite entry. All columns $k>5$ are infinite.}\label{tab:price}
+\small\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{.85\linewidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+Period $m$ & $k=2$ & $k=3$ & $k=4$ & $k=5$\\
+\midrule
+$2$ & 1 & --- & --- & ---\\
+$3$ & 1 & 1 & --- & ---\\
+$5$ & 1 & 2 & 2 & 2\\
+$7$ & 1 & 2 & 3 & ---\\
+$4,6$ and all $m\ge8$ & 1 & 2 & --- & ---\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For the five-cycle above the threshold for five candidates is exactly $K=2$ and $e=1/5$. A ten-cycle requires four units at the same precision. The reason is that the differences of all candidates share a period (Section~\ref{sec:period}). Counting compatible affine rows modulo this period gives Table~\ref{tab:price}.
+
+The rest of the paper follows the list beyond the decoder's range. At every error below $1/2$ each candidate can be identified by a slope and a site of maximum residual. At $1/2$ several sites can share that maximum in ways that distinguish exponentially many candidates (Section~\ref{sec:half}). Sections~\ref{sec:saturation}--\ref{sec:farey} characterize attainment of the subcritical bound $n^2$. A local orthogonality argument explains why the largest prime divisor controls the best precision at sufficiently large mass. Section~\ref{sec:cubic} removes the dependence on $n$ by counting empty strips. After two results on partial scans we fix the mass and exchange the roles of mass and order by discrete conjugacy.
+
+The first moment modulo $n$ is a classical invariant of chip firing on a cycle. For related work on Laplacian lattices and sandpile characters see \cite{jlp,man}. Local rounding is familiar from phase unwrapping \cite{ct,it}. Here the observations are ordinary potential values. Congruences arise from the fractional parts of their differences.
+
+The counting argument also meets rational Beatty partitions. A slope $a$ relative to slope one leads to wrap counts $1,a-1,m-a$. The exceptional pattern $1,2,4$ occurs in work on Fraenkel's conjecture \cite{go,pr,ss}. We allow repeated counts, require compatibility for every pair and account for the nonnegativity and mass of the sources.
+
+\section{Local decoding and pairwise ambiguity}\label{sec:decoder}
+A second difference at the origin and away from it gives $\Lc A=\one-n\mathbf e_0$. In particular
+\begin{equation}
+ \Lc Z(x)=\frac Kn\one-x,\qquad
+ \sum_i Z_i(x)=\frac{K(n^2-1)}{12}.
+ \label{eq:ilap}
+\end{equation}
+Write $\osc v=\max_i v_i-\min_i v_i$. Centering the two extreme residuals shows that a mass-$K$ load is on the list exactly when $\osc(Z(x)-z)\le2e$.
+
+\begin{proposition}[A decoder using $n$ labels]\label{prop:dec}
+For $0\le e<1/4$ each label $\lambda(x)=\sum_i i x_i\bmod n$ occurs at most once on the list. The following residue decoder recovers the complete list.
+\end{proposition}
+\begin{proof}
+Put $s_i=Z_{i+1}(x)-Z_i(x)$. For $j=\lambda(x)$, the kernel differences in \eqref{eq:iz} give
+\[
+ s_i\equiv b_{ji}=\frac{\res{j}{n}-K\res{i}{n}+K(n-1)/2}{n}\pmod 1.
+\]
+Indeed $A_{\res{h-1}{n}}-A_h=h-(n+1)/2+n\one_{\{h=0\}}$ for $0\le h<n$. The error in an observed difference is at most $2e<1/2$. For the true residue, the lifted value
+\[
+ \widehat s_i=b_{ji}+\floor{z_{i+1}-z_i-b_{ji}+1/2}
+\]
+is therefore exactly $s_i$. This determines $x_i=K/n+s_i-s_{i-1}$ by \eqref{eq:ilap}. For each $j$, discard any profile that fails integrality, nonnegativity, total mass, or the check $\lambda(x)=j$. This last test prevents duplicates. Retain the survivors with $\osc(Z(x)-z)\le2e$. Every true load survives, and the last test excludes false positives.
+\end{proof}
+
+\subsection{A small oscillation determines the whole difference}
+For equal-mass $x,y$, let $F=n(Z(y)-Z(x))$ and $a=\lambda(y)-\lambda(x)$. The preceding congruence gives, for each shift $t$,
+\begin{equation}
+ F(i+t)-F(i)\in\Z,\qquad F(i+t)-F(i)\equiv ta\pmod n.
+ \label{eq:istep}
+\end{equation}
+The sum of $F$ is zero. If $\osc F<n$ and $v$ minimizes $F$, then
+\begin{equation}
+ F(i)=F(v)+\res{(i-v)a}{n}.
+ \label{eq:iramp}
+\end{equation}
+Indeed the increment from $v$ lies in $[0,n)$ and \eqref{eq:istep} determines it. If $a=0$ then $F=0$, hence $x=y$. Otherwise put $d=\gcd(\res{a}{n},n)$. The increments from $v$ take the values $0,d,\ldots,n-d$, each exactly $d$ times. It follows that
+\begin{equation}
+ \min F=-(n-d)/2,\quad \max F=(n-d)/2,\quad \osc F=n-d .
+ \label{eq:irange}
+\end{equation}
+At every maximum $\Lc F>0$, since the unit shift is not a period. As $\Lc F=n(x-y)$, the $d$ maxima require $K\ge d$.
+
+\begin{theorem}[Divisor spectrum]\label{th:pair}
+For $K>0$, let $\mathcal D=\{d:1\le d<n,\ d\mid n,\ d\le K\}$ and $d_*=\max\mathcal D$. Among distinct mass-$K$ loads the possible oscillations of $Z(y)-Z(x)$ strictly below one are exactly $\{1-d/n:d\in\mathcal D\}$. With or without calibration the first possible ambiguous error is $(n-d_*)/(4n)$, including equality.
+\end{theorem}
+\begin{proof}
+Necessity follows from \eqref{eq:irange}. Given $d\in\mathcal D$, put $m=n/d$, $v_i=\one_{\{i\equiv0\bmod m\}}$ and set $x_i=v_{i+1}, y_i=v_i$. Add identical mass $K-d$ to both. Then
+\[
+ Z_i(y)-Z_i(x)=\frac{\res{i}{m}-(m-1)/2}{m}
+\]
+by matching Laplacians and sums. This realizes the oscillation, with both extremes centered about zero. Joint fits at error $e$ have pairwise oscillation at most $4e$, even with arbitrary offsets. A difference of oscillation at least one already costs $e\ge1/4$. The midpoint of the two scans for $d=d_*$ proves sharpness with zero offsets.
+\end{proof}
+
+\begin{lemma}[Common observations]\label{lem:joint}
+Let $\mathcal F$ be any finite family of loads, $K\ge0$ and $0\le e<1/4$. There exists $z$ with $\mathcal F\subseteq\mathcal A_K(z,e)$ exactly when
+\begin{equation}
+ \left(\forall x\in\mathcal F,\ \sum_i x_i=K\right)
+ \quad\text{and}\quad
+ \left(\forall x,y\in\mathcal F,\ \nn{Z(x)-Z(y)}\le2e\right).
+ \label{eq:joint}
+\end{equation}
+Whenever such data exist, possibly different data work simultaneously with all offsets zero.
+\end{lemma}
+\begin{proof}
+For a pair on a list, $\osc F\le4ne<n$. Equation~\eqref{eq:irange} or $F=0$ gives $\nn{F}\le2ne$. Conversely in each coordinate use the midpoint of the largest and smallest scans in the family. The empty family is automatic.
+\end{proof}
+
+This statement compares the existence of observations. At a \emph{specified} $z$, the two lists can differ, as a large constant shift of a single exact observation illustrates. The mass condition in \eqref{eq:joint} is essential.
+
+\section{One period for a whole list}\label{sec:period}
+Throughout this section $0\le e<1/4$. The largest pairwise oscillation might a priori be attained by two candidates whose period has little to do with the other candidates. The following argument forces every difference to respect the same period.
+
+\begin{lemma}[Common period]\label{lem:period}
+In a list with at least two members, choose $x_0,x_1$ for which the integer $d$ of \eqref{eq:irange} is smallest. Put $m=n/d$. All label differences are multiples of $d$, and all scan differences have period $m$. Moreover $e\ge e_m$.
+\end{lemma}
+\begin{proof}
+Put $F_x=n(Z(x)-Z(x_0))$ and $H=(n-d)/2$. By \eqref{eq:irange} every pair of these vectors differs pointwise by at most $H$. The values of $F_{x_1}$ include $-H$ and $H$, and the vector has period $m$. In particular $n-d\le4ne$, proving the noise condition.
+
+Choose a site $v$ where $F_{x_1}=-H$. At every site $v+jm$ the comparisons with $x_0$ and $x_1$ give $-H\le F_x(v+jm)\le0$. The increments along this orbit are congruent modulo $n$ to $m(\lambda(x)-\lambda(x_0))$. If this residue is nonzero, start at a minimizer on the orbit. The increments from the minimum, all less than $n$, must include the largest representative of the nontrivial subgroup generated by that residue. This representative is at least $n/2$, contradicting $H<n/2$. Thus $m(\lambda(x)-\lambda(x_0))=0$ in $C_n$, so $d$ divides the label difference. By \eqref{eq:istep}, all increments at shift $m$ are multiples of $n$ of magnitude less than $n$, hence zero.
+\end{proof}
+
+Define distinct residues $p_x$ modulo $m$ by $\lambda(x)-\lambda(x_0)=d p_x$ in $C_n$. They are distinct by Proposition~\ref{prop:dec}. Since $p_{x_1}$ is a unit, choose a multiplier $t$ with $tp_{x_1}=1\bmod m$. The original residues $p_x$ will control mass. For counting it is useful to change the order of sites and use $a_x=tp_x$.
+
+\begin{lemma}[Reduction to affine residues]\label{lem:normalize}
+There are phases $r_x\in C_m$ such that the integer rows
+\[
+ R_{a_x,r_x}(i)=\res{a_x i+r_x}{m},\qquad i\in C_m,
+\]
+include $R_{0,0}$ and $R_{1,0}$, and the difference of every two rows has oscillation strictly below $m$.
+\end{lemma}
+\begin{proof}
+Sample $F_x$ at $v+it$, with $v$ as above and $0\le i<m$. This covers a full period by Lemma~\ref{lem:period}. Subtract the smallest sampled value, achieved at some $i_x$, and divide by $d$. The resulting entries are $\res{(i-i_x)a_x}{m}$ by \eqref{eq:istep} and the bound $\osc F_x<n$. Use $i_{x_1}=0$. Subtraction of constants does not affect oscillation, giving the pairwise assertion.
+\end{proof}
+
+\subsection{The cost of the original labels}
+\begin{lemma}[Mass bound]\label{lem:cost}
+For all distinct candidates on one list,
+\[
+ K\ge d\,\min\{\res{p_y-p_x}{m},\res{p_x-p_y}{m}\}.
+\]
+\end{lemma}
+\begin{proof}
+Interchange the candidates if necessary so that $r=\res{\lambda(y)-\lambda(x)}{n}\le n/2$. Let $F=n(Z(y)-Z(x))$. Each forward increment is $r$ or $r-n$. Exactly $r$ increments are negative by the zero sum of the increments. No two negative ones can be consecutive, as their sum would be at most $-n$. At any site $i$ with a negative forward increment the preceding increment is $r$, whence $(\Lc F)_i=n$. Thus $x_i-y_i=1$ there and $K\ge r$. Substitute the definition of $p$.
+\end{proof}
+
+Two fits therefore require $K\ge d$. If $m\ge4$, three distinct residues cannot all be at pairwise cyclic distance at most one, so three fits require $K\ge2d$. If $m=7$, any four residues include a pair at distance three, since a four-element set intersects its translate by three. Hence four fits then require $K\ge3d$. The permutation by $t$ in Lemma~\ref{lem:normalize} need not preserve distances, which is why this argument uses the original labels.
+
+\section{Counting compatible residue rows}\label{sec:count}
+Call two rows compatible if their difference has oscillation below $m$. A useful closure property follows by subtracting the minimum of that difference. If $R_{a,r}$ and $R_{b,s}$ are compatible then for some phase $q$ and integer $c$,
+\begin{equation}
+ R_{a,r}-R_{b,s}=R_{a-b,q}+c .
+ \label{eq:closure}
+\end{equation}
+Indeed every entry of the shifted difference is in $[0,m)$ and its increment has residue $a-b$. This argument works for nonunit slopes as well.
+
+\begin{theorem}[Anchored residue rows]\label{th:anchor}
+Let a pairwise compatible family of affine residue rows have distinct slopes and contain the zero row and $R_{1,0}$. Its cardinality is at most two for $m=2$, five for $m=5$, four for $m=7$ and three for every other $m\ge3$. For $m\ge8$ each further slope belongs to
+\begin{equation}
+ \{-1,2\}\ \cup\ \{a\in C_m:2a=1\},
+ \label{eq:choices}
+\end{equation}
+and at most one of these further slopes can occur.
+\end{theorem}
+
+\begin{proof}
+\step{A mixed difference}
+Write $\Delta_u f(i)=f(i+u)-f(i)$. For every slope $a$ there is an integer $1\le u\le m/2$ with $au\in\{0,1,-1\}$ modulo $m$. If multiplication by $a$ has a nontrivial kernel take a nonzero member of it. Otherwise take the inverse of $a$. In either case choose the sign with the smaller representative.
+
+For this $u$ and arbitrary $v$, $\Delta_v\Delta_u R_{a,r}$ is zero or has just one positive and one negative entry separated by $\pm v$. When $au=0$ the inner difference vanishes. When $au=1$ it equals $1$ except at the unique wrap position, where it equals $1-m$. The case $au=-1$ follows by reversing the step. This proves the assertion including all phases.
+
+\step{Compatibility with the unit row}
+Suppose $m\ge8$ and $a\ne0,1$ is an extra slope. By \eqref{eq:closure},
+$R_{1,0}=R_{a,r}-R_{a-1,q}-c$. Choose directions for $a$ and $a-1$ as above. If the first is one, then $a=-1$. If the second is one, then $a=2$. Otherwise both directions are at least two. Denote the smaller by $u$ and the larger by $v$, so $2\le u\le v\le m/2$. The mixed difference $\Delta_v\Delta_u R_{1,0}$ is the sum of two terms as in the preceding paragraph, one of separation $u$ and one of separation $v$. We used commutativity of the difference operators.
+
+On the other hand, $\Delta_u R_{1,0}$ equals $u-m$ on the final $u$ sites and $u$ elsewhere. Therefore the mixed difference is positive on $[m-u,m-1]$ and negative on $[m-u-v,m-1-v]$, and zero elsewhere, using integer representatives. There are at most two positive sites in the sum, so $u=2$. Each positive site now has to pair with one of the two negative sites. Straight pairing gives separations $v,v$, forcing $v=2$. Cross pairing gives raw separations $v-1,v+1$. For these to have cyclic lengths $2,v$ one needs $v-1=2$ and $m-(v+1)=v$, hence $m=7$, excluded here. Thus both directions equal two. The residues $2a$ and $2(a-1)$ belong to $\{0,1,-1\}$ and differ by two, so $2a=1$. This proves \eqref{eq:choices}.
+
+\step{Changing the reference pair}
+For any slopes $i,j,k$ in the family with $j-i$ invertible, subtract row $i$ by \eqref{eq:closure}, reindex by the inverse of $j-i$, and shift the site origin to put the minimum of the new unit row at zero. The transformed slope $(k-i)/(j-i)$ must be $0,1$ or a value in \eqref{eq:choices}. If $-1,2$ both occurred, taking $i=-1,j=0,k=2$ would give $3$. If $2a=1$, take $i=0,j=a$ and either $k=-1$ or $k=2$. These choices give $-2$ or $4$. Each of $3,-2,4$ violates the transformed test for $m\ge8$. Hence there is at most one extra slope.
+
+\step{Small periods}
+For $m=2,3,5$ the number of slopes suffices. For the other three small cases the following table gives a direct finite check. Each pair $(a,r)$ represents an extra row compatible with $R_{1,0}$. Edges list the unordered \emph{slope} pairs of different slopes for which some two listed rows are compatible.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+$m$ & Extra rows $(a,r)$ & Edges between slopes\\
+\midrule
+4 & $(2,0),(2,1),(3,1)$ & none\\
+6 & $(2,0),(2,1),(5,2)$ & none\\
+7 & $(2,0),(2,1),(3,1),(4,0),(4,3),$ & $\{2,4\},\{2,5\},$\\
+  & $(5,2),(6,2),(6,3)$ & $\{3,6\},\{4,6\}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each entry one takes the ordinary integer difference of the representatives and tests $\max_i(\res{ai+r}{m}-\res{bi+s}{m})-\min_i(\res{ai+r}{m}-\res{bi+s}{m})<m$. There are at most seven sites per test. The graph for seven is bipartite with parts $\{2,6\}$ and $\{3,4,5\}$, hence has no triangle. This allows at most two extra slopes and completes the count.
+\end{proof}
+
+To see the connection with balanced words, mark the wrap sites of each step-one difference of a row of slope $a$, so the increment is $a-m$ at a mark and $a$ elsewhere. For $2\le a<m$, equation~\eqref{eq:closure} with reference slope one makes the $a$ marks the disjoint union of the single reference mark and the $a-1$ marks of the difference row. Taking the complement supplies the third set of size $m-a$. The count above uses the constraints from changing reference pairs in addition to this three-set partition.
+
+\section{Attainment at the exact noise and mass thresholds}\label{sec:attain}
+The preceding arguments prove the upper part of Theorem~\ref{th:main}. For any list of size at least two, use the period of Lemma~\ref{lem:period}. Theorem~\ref{th:anchor} bounds the number of slopes and Lemma~\ref{lem:cost} gives all the required mass inequalities. To prove that no other restrictions occur, it remains to construct joint observations at equality.
+
+\subsection{Periodic replication}
+Work first on $m$ sites, counting both neighbor terms in $\Lc$ even at the auxiliary period $m=2$. For profiles of equal mass $c$, repeat each one $d$ times on $n=md$ sites. Scan \emph{differences} are repeated without a scale factor. Indeed, they solve the same difference equation by \eqref{eq:ilap} and have zero sum, which determines them uniquely. Adding the same $K-dc$ units to each repeated load preserves all differences. Thus it suffices to give families of mass $c$ on $m$ sites with pairwise maximum distance at most $2e_m$. Coordinatewise midpoints of extremes then give one calibrated observation for the entire family.
+
+\step{Two and three candidates}
+Moving one atom from $a-1$ to $a$ changes the scan by
+\[
+ \phi_a(i)=\frac{2\res{i-a}{m}+1-m}{2m}.
+\]
+This follows by checking second differences and the zero sum. Since $\nn{\phi_a}=(m-1)/(2m)$, two candidates cost just one atom. On three sites use all three possible single atoms. For $m\ge4$ let $b=\ceil{m/2}$. Consider the three profiles of mass two given by
+\[
+ \mathbf e_{m-1}+\mathbf e_{b-1},\qquad \mathbf e_0+\mathbf e_{b-1},\qquad \mathbf e_0+\mathbf e_b .
+\]
+The two successive scan differences are $\phi_0$ and $\phi_b$. Their sum times $2m$ is $4i-2b+2$ for $0\le i<b$ and $4i-2b+2-2m$ for $b\le i<m$. Both formulas have absolute value at most $m-1$, proving simultaneous compatibility.
+
+\step{Five candidates at period five}
+Use $\mathbf e_j+\mathbf e_{j+2}$ for $j=0,\ldots,4$. Their scans are rotations of $(3,4,3,5,5)/5$. All fit the vector $(4/5)\one$ at error $1/5$. Any four suffice for the four-candidate column.
+
+\step{Four candidates at period seven}
+The next display gives the supports of the unit entries and the scans multiplied by seven. Each load has total mass three.
+\[
+\begin{array}{c@{\qquad}rrrrrrr}
+ \{2,4,6\}&14&14&11&12&10&12&11\\
+ \{0,2,4\}&11&12&10&12&11&14&14\\
+ \{0,3,4\}&12&14&13&9&9&13&14\\
+ \{1,3,5\}&14&11&12&10&12&11&14
+\end{array}
+\]
+Every column has range at most three. The observation $(25,25,23,21,21,25,25)/14$ therefore works at error $3/14$.
+
+These constructions realize every finite entry of Table~\ref{tab:price}. One fit at any budget is given by the exact scan of any load. At $K=n$, $e=e_n$ the two exceptional choices $m=5,7$ are affordable whenever available, and otherwise $m=n$ gives three fits. The upper bounds give \eqref{eq:peak} and the claim about length $n$. This proves Theorem~\ref{th:main}. \hfill$\square$
+
+\section{The exponential jump and the two largest lists}\label{sec:half}
+The lifting algorithm used above needs $e<1/4$. The transition to exponentially
+many sources occurs later. We continue to use the mathematical list
+$\mathcal A_K(z,e)$, with a separate additive constant for each proposed source.
+Put $d_a=\gcd(a,n)$ for $0\le a<n$, including $d_0=n$, and set
+\[
+  B_n=\sum_{a=0}^{n-1}\frac{n}{d_a}(2^{d_a}-1),
+  \qquad g_n=2^{n-3}.
+\]
+An \emph{exact center} is a mass-$K$ load $b$ for which $Z(b)-z$ is
+constant. It is unique if it exists, by the Laplacian identity.
+
+\begin{theorem}[The two highest levels]\label{thm:half}
+For $n\ge3$ and $0\le e<1/2$, every list has size at most $n^2$. At $e=1/2$
+write $N=|\mathcal A_K(z,1/2)|$. Then
+\[
+   N=B_n\quad\text{or}\quad N\le B_n-g_n .
+\]
+The larger value occurs exactly when there is an exact center $b$ with
+$b_i\ge2$ at every site. Its least possible mass is $2n$.
+The second value $B_n-g_n$ occurs at every $K\ge 2n-1$.
+For $n\ge4$, it occurs exactly when an exact center has one entry equal
+to one and all remaining entries at least two.
+\end{theorem}
+
+In particular, the maximum at mass $2n-1$ is $B_n-g_n$ for every $n\ge3$.
+
+The zero slope supplies $2^n-1$ terms. Every nonzero slope has
+$d_a\le n/2$, giving $B_n=2^n+O(n^2 2^{n/2})$.
+
+\begin{proof}
+Write $r_x=Z(x)-z$ and $S_x=\{i:r_x(i)=\max r_x\}$.
+For equal-mass loads, the label congruence gives
+\begin{equation}\label{eq:half-label}
+ (r_x(i)-r_x(j))-(r_y(i)-r_y(j))
+   \equiv (i-j)(\lambda(x)-\lambda(y))/n\pmod 1.
+\end{equation}
+If $e<1/2$ and two candidates have equal labels and share a maximum site
+$p$, then $r_x(i)-r_x(p)$ and $r_y(i)-r_y(p)$ lie in $(-1,0]$ and agree
+modulo one. Hence the scans differ by a constant and the candidates
+coincide. A label and one chosen maximum site therefore give the $n^2$ bound.
+
+At $e=1/2$ use the whole set $S_x$. If two candidates have the same label
+and the same set $S$, their differences from the maximum are zero on $S$
+and lie in $[-1,0)$ elsewhere. The same uniqueness argument applies.
+For each realized $S$ choose a representative label $\beta_S$. By
+\eqref{eq:half-label} the map
+\[
+  x\longmapsto(\lambda(x)-\beta_{S_x},S_x)
+\]
+injects the list into
+\[
+  \mathcal D=\{(a,S):a\in C_n,\quad
+       \varnothing\ne S\subseteq C_n,\quad ai=aj\text{ for all }i,j\in S\}.
+\]
+The map $i\mapsto ai$ has $n/d_a$ fibers of size $d_a$, so
+$|\mathcal D|=B_n$. We count the omitted pairs.
+
+\step{When an exact center exists}
+Use $\beta_S=\lambda(b)$ throughout. Given $(a,S)\in\mathcal D$, take
+$p\in S$ and put
+\[
+   v_i=\begin{cases}
+      1,& i\in S,\\
+      [(i-p)a]_n/n,&i\notin S .
+   \end{cases}
+\]
+Then $S$ is exactly the set of maxima of $v$. Its successive increments
+agree with $a/n$ modulo one, so $\Lc v$ is integral. The vector
+$x=b-\Lc v$ has mass $K$. Whenever it is nonnegative,
+$Z(x)-Z(b)$ differs from $v$ by a constant, by the Laplacian identity.
+It realizes the specified pair at error $1/2$.
+
+The inequality $(\Lc v)_i\le2$ shows that a center with all entries
+at least two realizes all of $\mathcal D$. A charge exceeding one must
+equal two. This forces $v_i=1$ and both neighboring values to vanish.
+The increment congruence then forces $a=0$.
+Conversely, for $a=0$ the normalized residual at any realizable pair has
+to be $\one_S$ up to a constant. Consequently a site $p$ with
+$b_p<2$ excludes the entire set
+\[
+   \mathcal H_p=\{(0,S):p\in S,\ p-1,p+1\notin S\}.
+\]
+This set has $2^{n-3}$ members. If $b_p=1$ and all the other entries
+are at least two, it accounts for all omissions. A second deficient site
+$q$ would additionally exclude $(0,\{q\})$. An entry $b_p=0$ would also
+exclude $(0,\{p,p+1\})$, since this indicator has Laplacian one at $p$.
+These observations settle the equality cases for exact centers.
+
+\step{When there is no exact center}
+Fix consecutive sites $p,p+1$. Suppose that for every $j$ there is a
+candidate $y_j$ whose maximum set contains $p,p+1,j$.
+All these candidates have the same label by \eqref{eq:half-label}.
+Take $x=y_p$. The increments $r_x(p)-r_x(j)$ are integers by comparing
+with $y_j$. It follows that
+\[
+  b=x+\Lc r_x=(K/n)\one-\Lc z
+\]
+is integral and has mass $K$. At coordinate $j$ it also equals
+$y_j(j)+(\Lc r_{y_j})_j\ge0$ because $j$ is a maximum.
+Thus $b$ is an exact center, a contradiction.
+
+For every $p$ we can therefore choose a three-element set $T$ containing
+$p$ such that no maximum set contains $T$. If the failed test involved
+fewer than three distinct sites, enlarge that set arbitrarily to size
+three. All $2^{n-3}$ pairs $(0,S)$ with $T\subseteq S$ are omitted.
+When $n\ge4$, repeat the argument starting outside $T$. The new triple
+$U$ has $U\ne T$, giving at least one more omission $(0,U)$.
+
+Finally, the constant load two attains the top value. Lowering one site
+to one attains the second value. Additional mass can be placed at a site
+already carrying two units in each construction.
+\end{proof}
+
+Applying $\Lc$ to the residual maps the list to the integral points
+in the nonnegative orthant of
+\[
+       (K/n)\one-\Lc z+\Lc[-e,e]^n .
+\]
+The equivalence follows from the constant kernel of $\Lc$.
+At $e=1/2$ the last summand is a Laplacian zonotope.
+The formula of Ardila, Beck and McWhirter \cite[Proposition~3.1]{abm}
+counts lattice points in rational translates of integral zonotopes. The argument here identifies the first two levels after
+imposing nonnegativity, including an obstruction for observations that
+admit no exact center.
+
+\section{When the quadratic bound is attained}\label{sec:saturation}
+For $0\le e<1/2$, set $\delta=1-2e$ and let $p$ be the least prime
+divisor of $n$. The sharp mass threshold on this side of the transition
+is $n+1$. Attaining the bound also restricts the radius, in a way that
+depends on the arithmetic of the order.
+
+Fix any mass-$K$ reference load $b$. It need not fit the data. Put
+$r_i=Z(b)_i-z_i$, $F_i=\lfloor n(r_i-r_{i+1})\rfloor$ and
+$\phi_a(i)=r_i+ai/n$, using representatives $0,\ldots,n-1$.
+Write $\|u\|_{\mathbb R/\mathbb Z}=\min_{t\in\mathbb Z}|u-t|$.
+
+\begin{theorem}[Subcritical saturation]\label{thm:saturation}
+For $n\ge3$, the list has size $n^2$ if and only if
+\begin{align}
+  \|\phi_a(i)-\phi_a(j)\|_{\mathbb R/\mathbb Z}&\ge\delta
+       &&(a\in C_n,\ i\ne j),\label{eq:sat-phase}\\
+  nb_i+F_i-F_{i-1}&\ge n &&(i\in C_n).\label{eq:sat-cost}
+\end{align}
+If this occurs, then $K\ge n+1$ and $np\delta\le1$.
+Every $K\ge n+1$ allows saturation at some $e<1/2$.
+For $n$ a prime power, at fixed $K,e$ the two necessary inequalities
+are jointly sufficient. In particular, the smallest radius in this
+case is $(1-1/(np))/2$ whenever $K\ge n+1$.
+\end{theorem}
+
+\begin{proof}
+\step{Necessity at fixed data}
+In the injection below \eqref{eq:half-label}, equality makes every
+label and maximum-site pair occur. Each residual then has a unique
+maximum. Indeed, if it also maximized at another site, the candidate
+assigned that other site and the same label would coincide with it.
+
+Fix a label $\lambda(b)+a$. For distinct $i,j$, take the candidates
+maximizing at $i$ and at $j$. Their residual differences between $i$
+and $j$ are congruent to $\phi_a(i)-\phi_a(j)$ modulo one. The first
+lies in $(0,2e]$ and the second in $[-2e,0)$. Their difference is one,
+which gives \eqref{eq:sat-phase}.
+
+For a residual $w$ of a candidate $x$ of that label, write
+$G_i=\lfloor n(w_i-w_{i+1})\rfloor$. The scaled neighboring drops
+differ from the reference drops by integers congruent to $-a$ modulo
+$n$. Taking their floors preserves these differences. Consequently
+\begin{equation}\label{eq:sat-transfer}
+ G_i\equiv F_i-a\pmod n,\qquad
+ nb_i+F_i-F_{i-1}=nx_i+G_i-G_{i-1}.
+\end{equation}
+Here the second equality uses $\mathcal L(w-r)=b-x$.
+At a prescribed site $i$, choose $a\equiv F_{i-1}\pmod n$ and use
+the candidate maximizing at $i$. Then $G_{i-1}$ is a strictly negative
+multiple of $n$, and $G_i\ge0$. Nonnegativity of $x_i$ proves
+\eqref{eq:sat-cost}.
+
+\step{Sufficiency}
+Given a shift $a$ and a desired maximum $q$, let
+\[
+ v_i=ai/n+\lfloor\phi_a(q)-\phi_a(i)\rfloor,\qquad w=r+v .
+\]
+Now $w_q-w_i$ is the fractional part of $\phi_a(q)-\phi_a(i)$, so
+\eqref{eq:sat-phase} puts it in $[\delta,1-\delta]$ for $i\ne q$.
+Thus the maximum is unique, and the width is at most $2e$.
+The vector $x=b-\mathcal L v$ is integral with mass $K$.
+The floor identity \eqref{eq:sat-transfer} still holds by construction.
+Since $-n\le G_i\le n-1$, a negative $x_i$ would force
+$nx_i+G_i-G_{i-1}\le n-1$, contrary to \eqref{eq:sat-cost}.
+The scan of $x$ differs from $Z(b)+v$ by a constant. Its label
+therefore changes by $a$ by \eqref{eq:half-label} applied at neighboring
+sites. This realizes all $n^2$ pairs.
+
+\step{Mass and separation}
+Summing \eqref{eq:sat-cost} gives $K\ge n$. At $K=n$ equality
+holds everywhere, forcing the $F_i$ to be congruent modulo $n$.
+Their sum is then divisible by $n$. Telescoping the unrounded drops
+gives
+\[
+     -n<\sum_i F_i\le0.
+\]
+Thus all the drops $n(r_i-r_{i+1})$ are integers. Choosing
+$a\equiv F_0\pmod n$ gives $\phi_a(0)\equiv\phi_a(1)\pmod1$,
+contradicting \eqref{eq:sat-phase}.
+
+For distinct $0\le i,j<p$, the difference $i-j$ is a unit modulo $n$.
+Varying $a$ in \eqref{eq:sat-phase} therefore yields
+$\|nr_i-nr_j\|_{\mathbb R/\mathbb Z}\ge n\delta$. The $p$ points
+$\{nr_i\}$ on the unit circle have all consecutive gaps at least
+$n\delta$, so $np\delta\le1$.
+
+\step{A family of attaining observations}
+Take a positive integer $m$ such that, for all $0\le a<n$ and
+$1\le t<n$,
+\begin{equation}\label{eq:sat-grid}
+    nm\nmid t(1+am).
+\end{equation}
+Set $b_0=K-n+1$, $b_i=1$ for $i\ne0$, and $z_i=Z(b)_i-i/(nm)$.
+Then $F_i=-1$ away from $i=n-1$, and
+$F_{n-1}=\lfloor(n-1)/m\rfloor\in[0,n-1]$.
+Since $b_0\ge2$, \eqref{eq:sat-cost} holds.
+By \eqref{eq:sat-grid} all $n$ phases at each slope are distinct
+on the grid of mesh $1/(nm)$, giving \eqref{eq:sat-phase}
+whenever $nm\delta\le1$.
+The choice $m=n$ always works. When $n=p^k$ the choice $m=p$ works
+because $1+ap$ is coprime to $n$.
+\end{proof}
+
+The geometric distinction from \cite[Theorem~4.12]{blm} concerns both the generators and the admissible points. There the offset variables in a periodic schedule are generated by a cycle matrix. Here each column is a vertex Laplacian column, and \eqref{eq:sat-cost} enforces nonnegativity of the integer source.
+
+\section{A sharp bound for colored setting words}\label{sec:rank}
+At mixed orders, retaining only some digits of a residue can leave
+several sets of rows, each labeled by a different discarded digit.
+Bounding each set individually loses the factor one needs. The following
+estimate is independent of the cycle model.
+
+\begin{theorem}[Colored setting words]\label{thm:windowrank}
+Let $I$ and $U$ be finite sets, with alphabet sizes $d_j\ge2$ for
+$j\in I$. Row $u\in U$ has a color $c_u$ and two words
+$s_u,b_u\in\prod_{j\in I}\{1,\ldots,d_j\}$. Suppose that
+\begin{enumerate}
+\item the pairs $(c_u,s_u)$ are distinct,
+\item if $c_u\ne c_v$, then for some $j\in I$,
+$s_{uj}=s_{vj}$ and $b_{uj}\ne b_{vj}$.
+\end{enumerate}
+Then $|U|\le\prod_{j\in I}d_j$. Equality is possible with a single
+color and all setting words.
+\end{theorem}
+
+The second condition is local orthogonality in the terminology of
+Bell scenarios \cite{locorth}. If imposed on all distinct rows it gives
+the dimension bound directly. Rows of the same color here may even
+have identical outcome words. The issue is to obtain independence
+within all colors while preserving orthogonality between colors.
+
+\begin{proof}
+Work first at one coordinate of size $d$. With $e_s$ the standard
+basis and $\mathbf1$ the all-ones vector, put
+\[
+ w_s=\mathbf1+(z\sqrt{d-1}-1)e_s,\qquad
+ V_{s,b}=(w_s^{\mathsf T}w_s)e_b-2(w_s)_b w_s,\qquad
+ T_s=(\mathbf1^{\mathsf T}w_s)e_s-\mathbf1 .
+\]
+All products are bilinear, including at complex $z$. For fixed $s$
+the matrix with columns $V_{s,b}$ is a scaled reflection at every real
+$z$. Its transpose times itself is $(w_s^{\mathsf T}w_s)^2 I_d$.
+For a row take the tensor products $V_u$ and $T_u$ of the respective
+local vectors, using the same parameter in every coordinate.
+The spaces spanned by different colors are mutually orthogonal
+at every real $z$.
+
+Consider the polynomial matrix
+\[
+ M_{uv}(z)=\mathbf1_{\{c_u=c_v\}}\, T_u^{\mathsf T}V_v .
+\]
+At $z=\mathrm i$ the quantity $w_s^{\mathsf T}w_s$ vanishes, so each
+$V_{s,b}$ is a nonzero multiple of $w_s$. At this specialization
+$T_s^{\mathsf T}w_{s'}$ vanishes for $s\ne s'$, while
+\[
+ T_s^{\mathsf T}w_s
+   =(d-1+\mathrm i\sqrt{d-1})(\mathrm i\sqrt{d-1}-1)\ne0 .
+\]
+Within a color, distinct rows differ in a setting. Thus $M(\mathrm i)$
+is diagonal with nonzero diagonal and its determinant is a nonzero
+polynomial. Choose a real $z$ at which $M(z)$ is invertible.
+
+For any real linear relation among the $V_u$, split the sum by color.
+Orthogonality makes each partial sum zero. Testing each such equation
+against the $T_u$ of its color shows that the vector of coefficients
+lies in the kernel of $M(z)$. All coefficients therefore vanish.
+The ambient tensor dimension proves the claim.
+\end{proof}
+
+\section{The precision threshold at mixed orders}\label{sec:window}
+Let $q$ be the largest prime divisor of $n$.
+The least prime factor in Theorem~\ref{thm:saturation} gave a bound
+from a small set of pairwise unit differences. To get the sharp
+obstruction one has to control all $n$ sites simultaneously.
+
+\begin{theorem}[Window capacity and precision]\label{thm:mixed}
+Let $n\ge2$ and let $X\subseteq C_n$ carry an integer-valued map $h$.
+Suppose that for every distinct $x,y\in X$ there is a divisor $d$ of
+$n$ with
+\begin{equation}\label{eq:conflict}
+     x\equiv y\pmod d,\qquad h(x)\not\equiv h(y)\pmod d .
+\end{equation}
+Then $|X|\le n/q$, and this is attained.
+
+For $n\ge3$, $0\le e<1/2$ and $\delta=1-2e$, saturation of the
+quadratic list bound at any mass requires $nq\delta\le1$.
+At every mass $K\ge n+n/q$, this condition is also sufficient.
+Thus the exact first radius at these masses is
+$(1-1/(nq))/2$.
+\end{theorem}
+
+\begin{proof}
+\step{An upper bound on the number of rows}
+Take the usual base-$p$ digits of each residue modulo $p^k$ for each
+prime power $p^k$ exactly dividing $n$. These digits determine the
+residue modulo $n$ by the Chinese remainder theorem. Use the full input
+residue modulo the largest power of $q$ dividing $n$ as a color.
+Omit the highest base-$q$ digit from the coordinate list and keep all
+other digits. Each remaining coordinate is a setting given by the
+corresponding digit of $x$, with outcome the same digit of $h(x)$.
+Color and settings determine $x$.
+
+For a pair with distinct colors, a divisor $d$ in
+\eqref{eq:conflict} cannot contain the full power of $q$.
+In some prime power dividing $d$, the two outputs differ. A digit
+where they differ is a retained coordinate with equal input digits.
+Theorem~\ref{thm:windowrank} now bounds the number of rows by the
+product of the retained alphabet sizes, namely $n/q$.
+
+\step{Matching rows by a digit shift}
+Now use ordinary mixed radix in decreasing order of the prime factors,
+including repetitions. Write
+\[
+    n=p_0\cdots p_{\ell-1},\qquad
+    q=p_0\ge p_1\ge\cdots\ge p_{\ell-1}.
+\]
+For the input with least-to-most significant digits
+$(s_0,s_1,\ldots,s_{\ell-1})$ in these radices, let $h$ have digits
+$(s_1,s_2,\ldots,s_{\ell-1},0)$. This is well-defined by the decreasing
+radices, and $h$ is constant on each block of $q$ consecutive inputs
+starting at a multiple of $q$. On any class with fixed $s_0$, two
+distinct inputs first differing in position $j\ge1$ agree modulo
+$p_0\cdots p_{j-1}$, while their shifted outputs differ modulo this
+divisor. This proves \eqref{eq:conflict} on each class of size $n/q$.
+
+\step{An averaging obstruction}
+Suppose \eqref{eq:sat-phase} holds, and put $u_i=nr_i$ and $D=n\delta$.
+For $i\ne j$, varying the slope and using the multiples of
+$g=\gcd(n,i-j)$ gives the equivalent condition
+\begin{equation}\label{eq:all-gcd}
+   |u_i-u_j-t|\ge D \qquad(t\in g\mathbb Z).
+\end{equation}
+In particular $D\le1$. Choose a positive integer $T$ such that
+$L=TD$ is integral. For each $w=0,\ldots,T-1$ take the sites satisfying
+\[
+      0\le u_i-h_i-w/T<D
+      \qquad\text{for some }h_i\in\mathbb Z.
+\]
+For two distinct such sites,
+$|u_i-u_j-(h_i-h_j)|<D$, so $g$ does not divide $h_i-h_j$.
+Thus $d=g$ witnesses \eqref{eq:conflict}.
+The window contains at most $n/q$ sites.
+Each site appears in exactly $L$ windows, since the admissible $w$ are
+the $L$ residues ending at $\lfloor Tu_i\rfloor$ modulo $T$.
+Consequently $nL\le Tn/q$, as required.
+
+\step{An attaining observation}
+Use the shifted map $h$ above and prescribe
+\[
+   r_i=\frac{h(i)+[i]_q/q}{n}.
+\]
+For unequal first digits, $u_i-u_j$ differs from every integer by
+at least $1/q$. For equal first digits, \eqref{eq:conflict} implies
+that $u_i-u_j$ is an integer outside $g\mathbb Z$, since any witnessing
+divisor divides $g$. This gives \eqref{eq:all-gcd} when $D\le1/q$.
+
+It remains to pay for the local inequalities. We have $0\le r_i<1$,
+so $-n\le F_i\le n-1$ in the notation of \eqref{eq:sat-cost}.
+Set
+\[
+ c_i=1+\mathbf1_{\{F_i<-1\}}+\mathbf1_{\{F_{i-1}>-1\}}.
+\]
+Then $nc_i+F_i-F_{i-1}\ge n$. Also $F_i=-1$ within each block
+of length $q$, since $h$ is constant there and the scaled drift
+increases by $1/q$. Hence
+\[
+   \sum_i c_i=n+\#\{i:F_i\ne-1\}\le n+n/q .
+\]
+Take any mass-$K$ load $b$ dominating $c$ and let $z=Z(b)-r$.
+Theorem~\ref{thm:saturation} proves saturation.
+\end{proof}
+
+\section{An exact finite test at every mass}\label{sec:farey}
+The precision and mass constraints can be optimized together.
+Write $D=n(1-2e)$ and let $d,p$ be integers with $1\le p\le d$.
+A placement is a word $Y=(Y_i)_{i\in C_n}$ with letters in
+$\{0,\ldots,nd-1\}$. In this section $[x]_m$ denotes the least
+nonnegative residue of $x$ modulo $m$. Call $Y$ admissible if
+\begin{equation}\label{eq:grid-admissible}
+  [Y_i-Y_j+d(i-j)a]_{nd}\ \ge p
+  \qquad (a\in C_n,\ i\ne j).
+\end{equation}
+Both orientations of every pair are tested. Define its reduced slopes
+and their cyclic descent count by
+\[
+  R_i=\left[\left\lfloor\frac{Y_i-Y_{i+1}}d\right\rfloor\right]_n,
+  \qquad B(Y)=\#\{i:R_i<R_{i-1}\}.
+\]
+
+\begin{theorem}[Precision at a prescribed mass]\label{thm:farey}
+Let $n\ge3$. At $D=p/d$ there is an observation with a list of size
+$n^2$ and mass $K$ if and only if some admissible placement satisfies
+$n+B(Y)\le K$. For $K=n+1$ this is equivalent to requiring exactly
+one cyclic descent.
+
+For every $K\ge n+1$ let $D_K$ be the largest $p/d$ with
+$1\le p\le d\le n$ for which such a placement exists. The set is
+nonempty, and saturation at any $0\le e<1/2$ is possible precisely
+when $D\le D_K$. Thus the first radius is $(1-D_K/n)/2$.
+\end{theorem}
+
+\begin{proof}
+\step{The mass price}
+For $u_i=nr_i$ in Theorem~\ref{thm:saturation}, put
+$F_i=\lfloor u_i-u_{i+1}\rfloor=nT_i+R_i$ with $0\le R_i<n$.
+The local requirement \eqref{eq:sat-cost} reads
+\[
+  b_i\ \ge\ 1+\mathbf1_{\{R_i<R_{i-1}\}}+T_{i-1}-T_i .
+\]
+Summing gives the necessary price $n+\#\{i:R_i<R_{i-1}\}$.
+If $u_i=Y_i/d$ then $-n\le F_i\le n-1$, so $T_i\in\{-1,0\}$
+and every lower bound is nonnegative. We can therefore realize the
+price, pad to any larger mass and set $z_i=Z(b)_i-u_i/n$.
+For $D\le p/d$, \eqref{eq:grid-admissible} gives
+\eqref{eq:sat-phase}. This proves sufficiency.
+
+\step{Rounding while preserving the price}
+Start with any attaining observation. For $i\ne j$ put
+$g_{ij}=\gcd(n,i-j)$ and let $W_{ij}$ be the largest multiple of
+$g_{ij}$ at most $u_i-u_j$. By \eqref{eq:all-gcd},
+\[
+  u_i-u_j\ \ge\ W_{ij}+D .
+\]
+Use $p/d=D$ for the fixed-grid assertion. For the bounded-denominator
+assertion, choose $p/d$ to be the least fraction at least $D$ with
+denominator at most $n$. This choice exists with $p\le d$ since
+$0<D\le1$.
+
+Consider the integer difference constraints
+\begin{equation}\label{eq:farey-diff}
+    X_i-X_j\ge d W_{ij}+p \qquad (i\ne j).
+\end{equation}
+On a simple directed cycle of length $\ell$ the preceding
+inequalities give $-\sum W_{ij}/\ell\ge D$. Since $\ell\le n$, this
+fraction is at least $p/d$ in either case. No directed cycle has
+positive weight for the arc weights $d W_{ij}+p$ on $j\to i$.
+The maximum weight of a path ending at $i$, allowing the empty path,
+is finite and integral, since we may erase cycles. These maxima
+solve \eqref{eq:farey-diff}. This is the usual cycle-mean argument
+for difference constraints.
+
+For any $w\in g_{ij}\mathbb Z$, if $w\le u_i-u_j$ then
+$X_i-X_j\ge dw+p$. Otherwise the reversed pair gives
+$X_i-X_j\le dw-p$. Consequently $Y_i=[X_i]_{nd}$ satisfies
+\eqref{eq:grid-admissible}. At adjacent sites $g_{i,i+1}=1$, so
+$\lfloor(X_i-X_{i+1})/d\rfloor=F_i$ exactly. Reducing $X$ modulo
+$nd$ leaves all reduced slopes unchanged. Thus the price remains
+affordable.
+
+At mass $n+1$ zero descents are impossible, since such a placement
+would realize mass $n$ in contradiction to
+Theorem~\ref{thm:saturation}. The same theorem supplies a first
+attaining observation for every $K\ge n+1$. The rounding argument
+therefore gives a nonempty finite optimization with letters smaller
+than or equal to $n^2-1$.
+\end{proof}
+
+\subsection{One extra unit per distinct prime}\label{sec:stair}
+Write $\omega(n)$ for the number of distinct prime divisors of $n$.
+The sufficient mass in Theorem~\ref{thm:mixed} can be reduced
+uniformly, even for numbers with large prime-power divisors.
+
+\begin{theorem}[Mixed orders at low mass]\label{thm:stair}
+Let $n\ge3$, and let $q$ be its largest prime divisor.
+For every $K\ge n+\omega(n)$ and $0\le e<1/2$, saturation is
+possible if and only if $nq(1-2e)\le1$.
+In particular the least mass that attains the sharp radius
+$(1-1/(nq))/2$ belongs to $[n+1,n+\omega(n)]$.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from Theorem~\ref{thm:mixed}. By
+Theorem~\ref{thm:farey}, it suffices to construct a placement at
+$(d,p)=(q,1)$ with at most $\omega(n)$ cyclic descents.
+
+\step{Invariants along the prime factorization}
+Read the prime factors with multiplicity in decreasing order.
+Let $N$ be the product so far, let $r$ be the last prime read,
+and put $A=N/r$ and $t=\omega(N)-1$.
+We construct an integer function $X$ on $\mathbb Z$, an integer $T$
+and an integer function $S$ satisfying the following conditions.
+\begin{enumerate}
+\item $X(x)\equiv x\pmod q$. Whenever $q\mid x-y$ but
+$N\nmid x-y$, some $d\mid A$ divides $x-y$ and
+$qd\nmid X(x)-X(y)$.
+\item If $x-y=Nk$ then
+\begin{equation}\label{eq:stair-period}
+   2(X(x)-X(y))=qk\bigl(2A-N(t(x+y)+T)\bigr).
+\end{equation}
+Also $T$ is even whenever $N$ is even.
+\item $X(s)-X(s-1)=1-qS(s)$, where $S$ is nondecreasing on the
+positive integers and $0\le S(s)\le ts$ there.
+\end{enumerate}
+Initially $N=r=q$, $X(x)=x$ and $S=T=0$.
+
+A consequence of \eqref{eq:stair-period} used at each step is
+\begin{equation}\label{eq:stair-mod}
+   X(x)-X(y)\equiv qAk\pmod{qN}\qquad(x-y=Nk).
+\end{equation}
+When $N$ is even, $x+y$ and $T$ are both even. When $N$ is odd,
+$qN$ is odd, so the factor two can be cancelled modulo $qN$.
+
+\step{Extending by one prime}
+Let $p\le r$ be the next prime. Put $L=Np$ and $c=A(r-p)$.
+For $p=r$ keep $X,S,T$ unchanged. For $p<r$ set $M=L$,
+except that if $L$ is even and $T$ is odd, set $M=N$.
+In this exceptional case $N$ is odd by the parity invariant.
+Define
+\[
+ G(x)=M\left((x+1)a-M\binom{a+1}2\right),
+       \qquad a=\lfloor x/M\rfloor .
+\]
+Direct subtraction gives
+\begin{align*}
+ G(s)-G(s-1)&=M\lfloor s/M\rfloor,\\
+ 2(G(x)-G(y))&=(x-y)(x+y+2-M) \quad (M\mid x-y).
+\end{align*}
+For $p<r$ update
+\begin{align*}
+ X'(x)&=X(x)+q(c\lfloor x/L\rfloor-G(x)),\\
+ S'(s)&=S(s)+M\lfloor s/M\rfloor-c\mathbf1_{\{L\mid s\}},\\
+ T'&=T+2-M .
+\end{align*}
+The added slope is nonnegative, at most $s$ on positive integers,
+and nondecreasing. Indeed, every subtraction of $c$ coincides with
+an upward step of size $M>c$, since $M\mid L$.
+The parity rule on $M$ gives even $T'$ when $L$ is even.
+Substitution at $x-y=Lk$ proves \eqref{eq:stair-period} with
+$(N,A,t)$ replaced by $(L,N,t+1)$ using $pA+c=N$.
+For $p=r$, the same calculation uses $c=G=0$ with $t$ unchanged.
+
+\step{Preserving the separating divisors}
+If $N\nmid x-y$, any old witness still works because $A\mid c$
+and $N\mid G(x)$ for every $x$. If $x-y=Nk$ and $L\nmid x-y$,
+use $d=N$. With $j=\lfloor x/L\rfloor-\lfloor y/L\rfloor$,
+\eqref{eq:stair-mod} gives
+\[
+   X'(x)-X'(y)\equiv qA(k-pj)\pmod{qN}.
+\]
+Here $k-pj$ is a nonzero integer of absolute value less than
+$p\le r$, by subtraction of the two remainders modulo $L$.
+Hence the difference is nonzero modulo $qN$.
+This also applies in a repeated-prime step.
+
+\step{Counting descents}
+At $N=n$ take $Y_i=[X(i)]_{nq}$ for $0\le i<n$.
+If two letters collided after a shear, reduction modulo $q$ would
+give $q\mid i-j$. The first invariant then gives a divisor $d$
+for which reduction modulo $qd$ is impossible. Thus the placement
+is admissible.
+The reduced slopes are the residues modulo $n$ of
+\[
+   S(1)-1,\ldots,S(n-1)-1,\ S(n)-1+A .
+\]
+The last term uses \eqref{eq:stair-mod} with $(x,y)=(n,0)$.
+The displayed sequence is nondecreasing, with total range at most
+$tn+A<(t+1)n$. A strict descent in its residues between consecutive
+terms requires a crossing of a multiple of $n$. Including the
+closing edge, there are at most $t+1$ descents. Indeed, if there
+are $t+1$ internal crossings then the last residue is strictly
+smaller than the first. This proves the assertion.
+\end{proof}
+
+\section{A uniform cubic law}\label{sec:cubic}
+The preceding bounds depend on $n$. How large can a list become if the
+cycle order is free to vary? Even at the closed quarter-unit radius,
+the number of candidates is bounded by an absolute constant. Approaching
+the half-unit threshold from below gives a sharp growth exponent.
+
+\begin{theorem}[Uniform growth]\label{thm:cubic}
+Let $0\le e<1/2$ and $\delta=1-2e$. For every $n\ge3$, every mass and
+every observation,
+\begin{equation}\label{eq:cubic}
+   |\mathcal A_K(z,e)|\le\frac{27}{2\delta^3}.
+\end{equation}
+For a mass-$K$ load $b$ with $b_i\ge1$ everywhere the exact centered
+count is
+\begin{equation}\label{eq:allperiods}
+ |\mathcal A_K(Z(b),e)|=
+   \sum_{\substack{q\mid n\\q\delta\le1}}q\,\varphi(q).
+\end{equation}
+In particular, take $D=\lfloor1/\delta\rfloor$ and any order $n\ge3$
+divisible by $1,\ldots,D$. The all-ones source realizes
+$\sum_{q\le D}q\varphi(q)\ge D^3/36$ candidates at mass $n$.
+Thus for unrestricted order, mass and observation the supremum is
+$\Theta(\delta^{-3})$ as $\delta$ decreases to zero.
+\end{theorem}
+
+\step{Empty strips on a cyclic group}
+We first prove the geometric estimate used for the upper bound.
+Write $C_N=\mathbb Z/N\mathbb Z$, take any function $f:C_N\to C_N$,
+and let $1\le B\le N$. A pair $(a,t)\in C_N^2$ is \emph{missed} if
+\[
+    f(i)+ai\ne t+s-u
+    \qquad(i\in C_N,\quad 0\le s,u<B).
+\]
+Let $M$ be the number of missed pairs. Then
+\begin{equation}\label{eq:strip}
+     2M B^2\le N^3.
+\end{equation}
+
+To prove this, write $\chi(s)=\exp(2\pi\mathrm{i}s/N)$ and define
+\[
+  W_a(k)=\sum_{i\in C_N}\chi(k(f(i)+ai)),\qquad
+  H(k)=\sum_{0\le s<B}\chi(ks).
+\]
+Put $g_k=\gcd(k,N)$. Character orthogonality gives
+\[
+  \sum_a |W_a(k)|^2\le N^2g_k,\qquad
+  \sum_k |H(k)|^2=NB.
+\]
+Indeed, the first expansion retains only ordered pairs $i,j$ with
+$k(i-j)=0$, of which there are $Ng_k$. For $k\ne0$ the terms of $H(k)$
+have period $N/g_k$ and sum to zero over a period. Removing complete
+periods, then bounding the remaining arc or its complement, gives
+$2g_k|H(k)|\le N$. Also $|H(k)|\le B$.
+
+Consider the smoothed fluctuation
+\[
+   P_a(t)=\sum_{k\ne0} W_a(k)|H(k)|^2\chi(-kt).
+\]
+Adding the zero frequency gives $N$ times the number of incidences
+$f(i)+ai=t+s-u$, by orthogonality. Thus $P_a(t)=-NB^2$ at every
+missed pair. Parseval now yields
+\[
+  MN^2B^4\le\sum_{a,t}|P_a(t)|^2
+  \le N^3\sum_{k\ne0}g_k |H(k)|^4
+  \le \tfrac12 N^5B^2,
+\]
+which proves \eqref{eq:strip}. The two interval factors in this estimate
+allow the argument to absorb the repeated frequencies at composite orders.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic}]
+\step{From lists to missed strips}
+Fix a reference $b$ of mass $K$ and put $r_x=Z(x)-z$ as before.
+All data are rational, so choose $N=nL$ large enough that
+$Nr_b(i)$ is integral for all $i$, and $N\delta=3B$ is a positive
+multiple of three. Extend the reference periodically to the larger cycle
+by $f(j)=Nr_b(j\bmod n)\pmod N$.
+A candidate $x$ determines the slope
+$a=L(\lambda(x)-\lambda(b))\pmod N$.
+At any maximum site $p$ of $r_x$ put $m=f(p)+ap$. By
+\eqref{eq:half-label},
+\[
+ f(j)+aj-m\equiv N\bigl(r_x(j\bmod n)-r_x(p)\bigr)\pmod N .
+\]
+The right side lies in $[-N+3B,0]$. Hence $m$ is followed by $3B-1$
+empty residues, and every site projecting to $m$ maximizes $r_x$.
+In particular the $B$ pairs
+\[
+    (a,m+B+s),\qquad 0\le s<B,
+\]
+are missed. Two candidates giving a common pair have equal labels.
+Their two values of $m$ differ by fewer than $B$ steps on the circle
+and must coincide by the empty interval. They share a maximum site and
+so coincide by the strict-side injection. It follows that
+$B|\mathcal A_K(z,e)|\le M$, proving \eqref{eq:cubic} by
+\eqref{eq:strip} and $N/B=3/\delta$.
+
+\step{Counting at an exact center}
+Now set $z=Z(b)$, with $b_i\ge1$. Fix the label shift
+$a=\lambda(x)-\lambda(b)$ and let $p$ maximize $r_x$.
+Because the width is strictly below one, its positive drops are uniquely
+determined by their residues.
+\[
+   n\bigl(r_x(p)-r_x(i)\bigr)=[(p-i)a]_n .
+\]
+If $a$ has order $q$, the largest such residue is $n-n/q$.
+This requires $q\delta\le1$. For each of the $q$ possible values of
+$pa$ there is at most one candidate. Conversely, set
+$v_i=-[(p-i)a]_n/n$ and $x=b-\mathcal L v$.
+The Laplacian is integral and each entry is strictly below two, giving
+$x_i\ge0$. The scan of $x$ differs from $Z(b)+v$ by a constant and its
+label changes by $a$. This realizes all $q$ choices whenever
+$q\delta\le1$. The $\varphi(q)$ shifts of order $q$ give
+\eqref{eq:allperiods}.
+
+\step{An elementary lower estimate}
+Write $T(D)=\sum_{q\le D}q\varphi(q)$.
+Summing the divisor identity for $\varphi$ gives
+\[
+ \sum_{q\le D}\lfloor D/q\rfloor\varphi(q)=D(D+1)/2.
+\]
+Each term for $q\le D/3$ is at most $D$. For $q>D/3$,
+$D\lfloor D/q\rfloor\le 6q$. Multiplication by $D$ therefore gives
+$D^2(D+1)/2\le D^3/3+6T(D)$, proving $D^3\le36T(D)$.
+\end{proof}
+
+\section{Missing observations}\label{sec:missing}
+Complete scans were essential to the common-period argument. Here we quantify the first loss of uniqueness with one missing site, and the noiseless threshold with two. Put $v_a=\Lc \mathbf e_a=2\mathbf e_a-\mathbf e_{a-1}-\mathbf e_{a+1}$.
+
+\begin{theorem}[One and two erasures]\label{th:erase}
+Suppose the reading at $a$ is missing. For $K>0$ with known calibration the least possible ambiguous error on the remaining sites is
+\begin{equation}
+ e_1=\begin{cases}(n-1)/(4n),&K=1,\\1/(2n),&K\ge2.\end{cases}
+ \label{eq:single}
+\end{equation}
+With a free offset, two loads of the same mass have identical noiseless observations up to a constant precisely if $x-y=k v_a$ for some $k\in\Z$. Distinct such loads exist exactly for $K\ge2$.
+
+If $a\ne b$ are both missing and calibration is known, identical noiseless observations of distinct loads are possible precisely for $K\ge K_2$, where
+\begin{equation}
+ K_2=\begin{cases}
+ 1,&n=3\text{ or }(n=4\text{ and }a,b\text{ opposite}),\\
+ 3,&b=a\pm2\bmod n\text{ outside the first case},\\
+ 4,&\text{otherwise}.
+ \end{cases}
+ \label{eq:double}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $f=Z(x)-Z(y)$. We have $\Lc f=y-x$ and $\sum_i f_i=0$. Its first differences agree modulo one and are multiples of $1/n$ by \eqref{eq:istep}.
+
+\step{One erasure with calibration}
+Assume $|f_i|<1/n$ on all observed sites. If $n\ge4$, take three consecutive observed sites. Both intervening differences are strictly less than $2/n$ in magnitude, hence differ by less than $4/n\le1$. They agree modulo one, so they are equal. Comparing the two outer values gives common magnitude less than $1/n$. Hence the differences vanish. Now all first differences are integers and $nf_i=\sum_j(f_i-f_j)$ is integral. All visible values vanish, and the missing value vanishes by the zero sum. For $n=3$ the same conclusion follows from $\Lc f=3f$. Thus $x=y$.
+
+For $K\ge2$, use the positive and negative parts of $v_a$ and pad them equally to mass $K$. The resulting difference $f=\one/n-\mathbf e_a$ attains the separation $1/n$ on the visible sites. If $K=1$, distinct loads are point masses. At least one of their sites is observed and the absolute separation there is $A_h/n\ge(n-1)/(2n)$ for displacement $h\ne0$. Adjacent atoms attain this because the largest absolute successive difference of $A$ equals $(n-1)/2$. Taking midpoint data halves each separation, proving \eqref{eq:single}.
+
+\step{One erasure with a free offset}
+A scan difference constant off $a$ is a constant plus a multiple of $\mathbf e_a$. Applying $\Lc$ and inspecting a neighboring site gives an integer multiple of $v_a$ for $x-y$. Conversely this difference gives a constant on all visible sites. A nonzero multiple requires at least two units, attained by $v_a$ itself through its positive and negative parts.
+
+\step{Two calibrated erasures}
+A difference supported on $\{a,b\}$ and summing to zero is $f=t(\mathbf e_b-\mathbf e_a)$, so $x-y=t(v_a-v_b)$. For a triangle or opposite sites of a square, distinct atoms at the missing sites suffice by symmetry. In every other case at least one neighbor of one missing site is outside the other site's closed neighborhood. The corresponding coefficient has magnitude one, forcing $t\in\Z$. The positive mass of $v_a-v_b$ before cancellation is four. Each common neighbor removes one, and there is one precisely at cyclic distance two in the remaining cases. If $a,b$ are adjacent the overlapping terms at the two missing sites reinforce each other. Thus the least nonzero mass is as in \eqref{eq:double}. Positive and negative parts, with equal padding, attain it.
+\end{proof}
+
+\section{Recovering an average from a subset}\label{sec:means}
+If the objective is only an average of the potential, the relevant quantity changes. We include this comparison to separate a sampling question from integer identification. Let $K,e\in\Q_{\ge0}$ and allow nonnegative rational loads of mass $K$. Take symmetric nonnegative rational conductances on a finite vertex set, with the positive edges connecting it. Write $\Lc$ for its Laplacian and let $\rho,\pi$ be rational probability vectors. The unknown signal $z$ is any solution of
+\begin{equation}
+ \Lc z=K\rho-x .
+ \label{eq:profile}
+\end{equation}
+The additive level is part of the target $\pi^\top z$. Observe $d_i$ with $|d_i-z_i|\le e$ on a nonempty set $S$. For the unit cycle with $\rho$ uniform, \eqref{eq:profile} specifies precisely $Z(x)$ plus an arbitrary constant. The sum in \eqref{eq:ilap} would already determine the uniform average if that constant were known. Optimal recovery from noisy data and on graphs is studied in \cite{ef,flv}.
+
+\begin{proposition}[Exact minimax error]\label{prop:recover}
+Let $\tau$ vanish on $S$ and solve $(\Lc\tau)_i=\pi_i$ elsewhere. Put $H=\max_i\tau_i$ and $w=\pi-\Lc\tau$. The solution is unique, $\tau\ge0$, and $w$ is a probability vector supported on $S$. The estimator and its sharp worst-case error are
+\begin{equation}
+ \widehat M(d)=w^\top d+K(\rho^\top\tau-H/2),\qquad
+ \mathcal R_S=e+KH/2 .
+ \label{eq:minimax}
+\end{equation}
+No estimator, including a nonlinear rule, has smaller worst-case error.
+\end{proposition}
+\begin{proof}
+The Dirichlet quadratic form is positive definite on vectors zero on $S$, by connectivity. This gives existence and uniqueness, and the minimum principle gives nonnegativity. Grounding one vertex also solves \eqref{eq:profile}, since the remaining equation follows by summation. The vector $w$ vanishes off $S$, is nonnegative on $S$ by the sign of $\Lc\tau$ there, and sums to one. By symmetry,
+\[
+ \pi^\top z=w^\top z+K\rho^\top\tau-x^\top\tau .
+\]
+The measurement error in the first term is at most $e$, and the last inner product lies in $[0,KH]$. Centering this interval gives the upper bound.
+
+Let $p$ maximize $\tau$ and solve the same grounded equation for $G$ with $\mathbf e_p$ in place of $\pi$. The vector $b=\mathbf e_p-\Lc G$ is again a probability supported on $S$. As $G$ and $\tau$ vanish there,
+$\pi^\top G=G^\top\Lc\tau=\tau^\top\Lc G=H$.
+Take $x=K\mathbf e_p$ and any corresponding $z$. A second valid input is $y=Kb$ with $v=z+KG+2e\one$. On $S$ the common observation $d_i=z_i+e$ fits both. Their target averages differ by $KH+2e$, which forces the claimed lower bound.
+\end{proof}
+
+\begin{corollary}[Sampling a cycle]\label{cor:gap}
+Suppose $\rho,\pi$ are uniform on the unit cycle and $K>0$. If $D$ is the largest clockwise gap in edges between consecutive observed sites, with $D=n$ for one site, then
+\[
+ \mathcal R_S=e+\frac{K}{4n}\floor{\frac{D^2}{4}}.
+\]
+For integers $D_0,q\ge1$, a nonempty set with $|S|\le q$ and $D\le D_0$ exists exactly when $qD_0\ge n$. For $1\le q\le n$, a feasible set is optimal exactly when $D=\ceil{n/q}$.
+\end{corollary}
+\begin{proof}
+In a gap of length $\ell$, the grounded potential at distance $j$ from its first observed site is $\tau_j=j(\ell-j)/(2n)$ by direct second differences. The maximum product is $\floor{\ell^2/4}$, strictly increasing for positive integer $\ell$. Apply Proposition~\ref{prop:recover}. The gaps sum to $n$, proving the necessary count. Conversely use the sites $0,D_0,2D_0,\ldots$ strictly below $n$. The last gap is at most $D_0$ and the number of sites is $\ceil{n/D_0}\le q$.
+\end{proof}
+
+\section{A sharp bound in the mass}\label{sec:mass}
+The exponential list size at the half-unit radius raises a second
+question. Can an arbitrarily large cycle with a fixed small number of
+source units still have an arbitrarily large list? The answer is no,
+even at larger fixed radii. For $a\in C_n$ write
+\[
+ \mathcal A_{K,a}(z,e)=
+   \{x\in\mathcal A_K(z,e):\lambda(x)=a\},
+ \qquad H_m(K)=(m+1)^K-m^K .
+\]
+\begin{theorem}[Mass bound and exact order threshold]\label{thm:mass}
+Suppose $n\ge3$ and $K\ge1$. For $0\le e<1/2$ one has
+\[
+ |\mathcal A_{K,a}(z,e)|\le K,\qquad
+ |\mathcal A_K(z,e)|\le \min\{n,8K+1\}K .
+\]
+For every integer $m\ge1$,
+\[
+ |\mathcal A_{K,a}(z,m/2)|\le H_m(K),\qquad
+ |\mathcal A_K(z,m/2)|\le \min\{n,8mK+1\} H_m(K).
+\]
+If $K\ge2$, the first bound at $m/2$ is attained for some observation
+and some residue if and only if $n\ge 2mK$. Throughout this range an
+exact scan $z=Z(b)$ attains it in the residue $\lambda(b)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Exchanging order and mass.}
+For an integer representative $0\le a<n$ of the common label,
+lift the scan of $x$ to an integer convex profile on $\mathbb Z$
+by setting
+\[
+ F_x(t)=Z(x)_{t\bmod n}-Z(x)_0+
+           \frac{K t(t-n)}{2n}-\frac{a t}{n}.
+\]
+The forward difference at zero is integral by the slope identity.
+The central second differences are $x_{t\bmod n}$, hence $F_x$ has
+integer values everywhere. It satisfies
+$F_x(t+n)=F_x(t)+Kt-a$.
+
+We use the discrete Legendre transform
+$F^*(s)=\max_{t\in\mathbb Z}\{st-F(t)\}$.
+For a convex integer profile with
+$F(t+p)=F(t)+qt+c$, where $p,q$ are positive integers, the first
+differences grow by $q$ every $p$ steps. Each integer slope $s$
+therefore lies between consecutive first differences. This supplies
+a maximizing vertex, and every vertex has an integral supporting slope.
+Consequently $F^{**}=F$. Substitution gives
+\[
+    F^*(s+q)=F^*(s)+ps+pq-c .
+\]
+For related uses of quasi-periodic conjugacy in tropical geometry see Sumi \cite{sumi}.
+
+The transform reverses inequalities and takes added constants to
+subtracted constants. In particular all the profiles $D_x=F_x^*$
+in one residue have the same shift law with period $K$ and slope
+increment $n$.
+
+\emph{Coding a simultaneous list.}
+Put $h_x=\max_i(Z(x)_i-z_i)-Z(x)_0$. At any $t$ the values
+$F_x(t)-h_x$ as $x$ ranges over a fixed residue lie in an interval of
+length $2e$. Applying order reversal to each pair shows that
+$D_x(s)+h_x$ also lie in an interval of length $2e$ at each $s$.
+Use representatives $0\le s<K$.
+If $2e<1$, subtract the coordinatewise minima and mark a maximizing
+coordinate of each resulting vector. Two vectors with the same mark
+have the same differences from their marked entries. Indeed, the
+difference of those differences is integral and lies strictly between
+$-1$ and $1$. Their dual profiles then agree up to a constant by
+quasi-periodicity, and the original sources agree by biconjugacy
+and second differences. This gives the first bound.
+
+For $2e=m$ take the floors of $D_x(s)+h_x$, subtract the
+coordinatewise minima over the nonempty list and finally subtract
+the least entry in each resulting vector. Each such word $u_x$ is
+in $\{0,\ldots,m\}^{K}$ with minimum zero. Since the profiles are
+integral, $D_x-D_y=u_x-u_y+\mathrm{constant}$, where the words
+extend periodically. This proves injectivity, giving $H_m(K)$ words.
+
+If all words occur, write $D_0$ for the dual profile corresponding to
+the zero word. When $K\ge2$, the word supported on any one coordinate
+with value $m$ occurs too. Convexity of its profile requires the
+second difference of $D_0$ at that coordinate to be at least $2m$.
+These differences sum to $n$ over one period, so $2mK\le n$.
+
+\emph{Sharpness.}
+Conversely, suppose $r=n-2mK\ge0$. Take
+\[
+     T(t)=K t(t-1)/2,\qquad D(s)=m s^2+rT^*(s).
+\]
+Since $T(t+1)=T(t)+Kt$, the profile $D$ has period $K$ in the
+above sense and slope increment $n$. Its second differences are
+at least $2m$. Thus $D+u$ is convex with the same shift law for
+every periodic word $u$ counted by $H_m(K)$. The profiles
+$G_u=(D+u)^*$ have period $n$ and slope increment $K$, with
+$-m\le G_u-G_0\le0$. Their second differences $x_u$ are
+nonnegative integers summing to $K$. Write $b=x_0$.
+The periodic function $G_u-G_0$ and $Z(x_u)-Z(b)$ have identical
+second differences, hence differ by a constant. Integer first
+differences give $\lambda(x_u)=\lambda(b)$. All $x_u$ therefore
+fit $Z(b)$ at radius $m/2$. If two sources coincide, periodicity
+makes the corresponding profiles equal up to a constant, and duality
+makes the normalized words equal.
+
+\emph{Number of residues.}
+For any two candidates at $2e\le m$ put $v=Z(x)-Z(y)$ and write
+$a\in\{0,\ldots,n-1\}$ for their label difference.
+Each forward increment $d_i=v_{i+1}-v_i$ lies in $a/n+\mathbb Z$.
+Summing $(d_i-a/n)(d_i+1-a/n)\ge0$ and using $\sum_i d_i=0$
+gives the first inequality in
+\[
+ \frac{a(n-a)}{n}\le\sum_i d_i^2
+   =\sum_i(v_i-\min_j v_j)(y_i-x_i)\le 2mK .
+\]
+The identity is summation by parts. The last step uses
+$\max v-\min v\le4e\le2m$.
+Thus $\min(a,n-a)\le4mK$. Relative to any one candidate there
+are at most $\min\{n,8mK+1\}$ labels. Taking $m=1$ also covers
+all the subcritical radii.
+\end{proof}
+
+\section{The exact staircase for a prescribed residue}\label{sec:staircase}
+Fix $K\ge1$. For arbitrary $e\ge0$ write $2e=m+\alpha$ with integer $m\ge0$
+and $0\le\alpha<1$. Set
+\[
+ q=\min\!\left\{K,\left\lfloor\frac1{1-\alpha}\right\rfloor\right\},
+ \qquad
+ T(K,m,q)=\sum_{j=0}^{K-1}m^{\lfloor j/q\rfloor}
+                    (m+1)^{K-1-\lfloor j/q\rfloor}.
+\]
+Here $0^0=1$. When $m=0$ the sum is $q$. When $q=1$ it is
+$(m+1)^K-m^K$.
+
+\begin{theorem}[Translated cubes and cyclic inversion]\label{thm:staircase}
+In $\Q^K/\Q\mathbf 1$ the largest number
+of classes of $\mathbb Z^K/\mathbb Z\mathbf 1$ in a translate of
+the projected cube $[0,m+\alpha]^K$ is $T(K,m,q)$.
+
+For the inverse problem at order $n\ge3$,
+\[
+ |\mathcal A_{K,a}(z,e)|\le T(K,m,q).
+\]
+For $K\ge2$ equality is attainable at some observation and some
+residue precisely when
+\[
+       n\ge 2mK+\begin{cases}0 & q=1,\\ q & q\ge2.\end{cases}
+\]
+For $K=1$ the maximum is always one.
+\end{theorem}
+The first assertion concerns integral and nonintegral widths.
+For integral widths it is related to translated zonotope enumeration \cite{abm}.
+In the subunit case the spanning-tree bound of
+Bortoletto, Lindner and Masing \cite[Theorem~4.12]{blm}
+gives the bound $K$ for the two-vertex multigraph with
+$K$ parallel edges. Here the exact number of steps below one
+depends on the width.
+
+\step{A directed bound}
+For a loopless relation $R$ on a finite set $S$, put
+$d_S(i)=|\{j\in S:iRj\}|$. An independent set has no related pair in
+either direction. If every independent set has size at most $q\ge1$,
+then, for $0\le t<1$,
+\begin{equation}\label{eq:directed}
+  V(S):=\sum_{i\in S}t^{d_S(i)}
+       \le U(|S|):=\sum_{j=0}^{|S|-1}t^{\lfloor j/q\rfloor}.
+\end{equation}
+When $t>0$ and $|S|\ge q$, equality requires $q$ nonempty classes
+with exactly one directed edge on every same-class pair and no
+edges between classes.
+
+To prove this, write $w_i=t^{d_S(i)}$. Repeatedly select a vertex
+of largest remaining $w_i$, deleting it and all its remaining
+neighbors in either direction. The selected vertices form an
+independent set $A$ of size $a\le q$. Put $B=S\setminus A$.
+A vertex $x\in B$ with an edge to $A$ contributes at most
+$t^{1+d_B(x)}$. Otherwise the vertex $i$ that deleted it satisfies
+$iRx$ and $w_i\ge w_x$. The excess of $w_x$ over $t^{1+d_B(x)}$
+is then at most $(1-t)w_i$. At most $d_S(i)$ such charges reach $i$.
+Hence
+\[
+ V(S)\le tV(B)+\sum_{i\in A}w_i(1+d_S(i)(1-t))
+       \le tV(B)+a\le U(|S|).
+\]
+The middle inequality uses $t^d(1+d(1-t))\le1$, strict for $d>0$.
+The last follows by induction, since
+$\lfloor(j+a)/q\rfloor\le1+\lfloor j/q\rfloor$.
+
+In the stated equality case $a=q$, since $a<q$ and $B\ne\varnothing$
+make the last comparison strict at $j=0$. Every vertex of $A$ has
+outdegree zero, and each remaining vertex has exactly one edge to
+$A$. Color each such vertex by the endpoint of that edge, with each vertex of
+$A$ colored by itself. Two vertices of the same color have an edge
+between them, since otherwise one could replace their representative
+in $A$ by both. Deleting an edge between colors, or one of two
+opposing edges, preserves the independence bound and strictly
+increases $V(S)$. This proves the equality claim.
+
+\begin{proof}[Proof of Theorem~\ref{thm:staircase}]
+\emph{Translated cubes.}
+For $z\in\Q^K$, we count integral vectors $u$ up to common
+translation for which the entries of $u-z$ have range at most
+$m+\alpha$. Choose the least index $i$ maximizing $u_i-z_i$
+and put $u_i=0$. For $j\ne i$ let $b_{ij}$ be the largest integer
+$\le z_j-z_i$, requiring strict inequality if $j<i$. Write
+$\tau_{ij}=z_j-z_i-b_{ij}$. Then
+$0\le\tau_{ij}\le1$ and $\tau_{ij}+\tau_{ji}=1$. Define $iRj$
+for $j\ne i$ by $\tau_{ij}>\alpha$. The choices for $u_j$ are
+$b_{ij}-k_j$, independently, with
+\[
+     0\le k_j\le m-\mathbf 1_{\{iRj\}} .
+\]
+In particular an impossible anchor contributes zero.
+The count is $(m+1)^{K-1}V(S)$ with $t=m/(m+1)$, where $S$ is
+the set of coordinates. Independent vertices have fractional parts
+of $z_i$ separated around the unit circle by at least $1-\alpha$.
+There are at most $q$ of them. Equation~\eqref{eq:directed} proves
+the upper bound.
+
+For equality use $z_j=(j\bmod q)/q$ for $0\le j<K$.
+The relation joins each coordinate to its earlier coordinates of
+equal phase, giving outdegree $\lfloor j/q\rfloor$. Thus the bound
+is attained.
+
+\emph{The inverse obstruction.}
+By the conjugacy proof of Theorem~\ref{thm:mass}, the dual profiles
+in one residue, restricted to $K$ consecutive coordinates, give
+distinct integral classes in a common translated cube of side
+$2e$. Indeed, the coordinatewise minima of the shifted profiles
+$D_x+h_x$ supply a translation. This proves the inverse upper bound.
+If $m=0$, necessity of $n\ge q$ follows because two candidates in
+one residue cannot have a common maximum of their original residuals
+when $2e<1$. We may thus assume $K\ge2$ and $m\ge1$.
+
+In case of equality every admissible class for that translation occurs.
+Use its $z,b_{ij},R$ as above, and write $f(i)$ for the color in
+the equality case of \eqref{eq:directed}. For every coordinate $i$
+choose the anchored class with all $k_j$ as large as possible, so
+that
+\[
+ u_i-u_j=c_{ij}:=m-\mathbf 1_{\{iRj\}}-b_{ij}.
+\]
+In particular $c_{ij}+c_{ji}=2m+\mathbf 1_{\{f(i)\ne f(j)\}}$.
+To compare adjacent coordinates across a period, fix one dual
+profile $D$ and an integral representative $u^0$ of its class.
+Subtract the periodic extension of $u^0$ from $D$ to obtain a
+common background $B$. Every profile is $B+u$ up to a constant,
+where $u$ is extended periodically. The second differences of $B$
+sum to $n$ on one period. At $i$, convexity of the selected profile
+forces
+\[
+ B(i+1)-2B(i)+B(i-1)\ge c_{i,i+1}+c_{i,i-1}.
+\]
+Indices on the right are taken modulo $K$. Summing gives
+$2mK$ plus the number of color changes around the cycle as a lower
+bound for $n$. If $q\ge2$ there are at least $q$ changes.
+
+\emph{Constructing the sources.}
+Reorder the extremal phases $(j\bmod q)/q$ in nondecreasing order,
+calling them $z_i$ again. Each admissible integral class satisfies
+\[
+ u_i-u_j\le m+\mathbf 1_{\{z_i>z_j\}}.
+\]
+Thus it suffices to choose an integral convex background $B$ with
+second differences at least
+$2m+\mathbf 1_{\{z_i>z_{i+1}\}}+\mathbf 1_{\{z_i>z_{i-1}\}}$.
+These minima sum to the stated threshold. Distribute any surplus
+arbitrarily among the second differences and integrate twice on
+$\mathbb Z$, extending the prescribed differences periodically.
+This gives $B(t+K)=B(t)+nt+c$. For every admissible $u$ the
+profile $B+u$ is convex with this same shift law.
+
+Take the discrete conjugates $F_u=(B+u)^*$ and use their second
+differences as sources. They have mass $K$ and a common label, by
+the argument of Theorem~\ref{thm:mass}. Distinct classes give
+distinct sources by biconjugacy. Finally, shift each $B+u$ by a
+constant so that $u-z$ takes values in $[-2e,0]$ after shifting.
+The resulting profiles differ at each coordinate by at most $2e$.
+Order reversal preserves this bound on their conjugates. After
+removing the common quadratic correction, the coordinatewise minima
+plus $e$ give a common observation with fitted offsets at radius $e$.
+All these choices are rational. At $K=1$ a
+single exact source already attains the upper bound.
+\end{proof}
+
+\section{Verification and reproducibility}
+The formal development in Lean~4.36 uses rational observations and error levels. The list test is stated for the output of the decoder, whose equivalence with the fitting condition is part of the proof. For translated cubes the formal representatives have first coordinate zero. The table identifies the main results covered by each module.
+\medskip
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Result & Claim & Lean module\\
+\midrule
+\ref{th:main} & Joint fits and exact thresholds & \code{OutletList}\\
+\ref{prop:dec} & Complete decoder & \code{OutletScan}\\
+\ref{th:pair} & Divisor spectrum and ambiguity & \code{PoreReleaseFollowup3}\\
+\ref{th:anchor} & Compatible slopes & \code{RampFamily}\\
+\ref{thm:half} & The two largest lists & \code{CriticalScan}\\
+\ref{thm:saturation} & Saturation criterion & \code{ScanSaturation}\\
+\ref{thm:windowrank} & Mixed-alphabet dimension bound & \code{WindowRank}\\
+\ref{thm:mixed} & Window capacity and precision & \code{ScanWindow}\\
+\ref{thm:farey} & Bounded denominators & \code{ScanFarey}\\
+\ref{thm:stair} & Prime-factor construction & \code{ScanStair}\\
+\ref{thm:cubic} & Strip bound and centered count & \code{ScanCubic}\\
+\ref{th:erase} & One and two erasures & \code{OutletScanFollowup1}\\
+\ref{prop:recover} & Minimax error on a graph & \code{OutletDesign}\\
+\ref{cor:gap} & Sampling by largest gap & \code{OutletDesignFollowup1}\\
+\ref{thm:mass} & Half-integer radii & \code{ScanEntropy}\\
+\ref{thm:staircase} & Projected cubes and sharp order & \code{ScanPolytrope}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\medskip
+
+In \code{ScanCubic}, the lemma \code{\detokenize{cubic_lower}} gives the factor $36$ in Theorem~\ref{thm:cubic}. The combined statement uses the weaker factor $54$. The asymptotic notation summarizes explicit finite inequalities.
+
+\step{Data and code availability}
+The results use no external data. Release \texttt{v1.0.0} contains the Lean sources and Python checks. The repository is
+\par\noindent\url{https://github.com/p1us-chh/cycle-potential-list-sizes-lean4}.
+
+\step{Funding}This work received no external funding.
+\step{Declaration of competing interest}The author declares no competing interests.
+\step{Use of artificial intelligence}
+OpenAI Codex (GPT-6) proposed conjectures, developed mathematical arguments, generated Lean proofs and Python checks, and drafted and revised the manuscript. The author takes responsibility for the mathematical claims, the correspondence between the proofs and the model, and the references.
+
+\clearpage
+\begin{thebibliography}{99}
+\bib{abm}
+\by F. Ardila, M. Beck \and J. McWhirter
+\paper The arithmetic of Coxeter permutahedra
+\jour Rev. Acad. Colombiana Cienc. Exact. F\'is. Natur.
+\vol 44 \yr 2020 \pages 1152--1166 \endbib
+
+\bib{blm}
+\by E. Bortoletto, N. Lindner \and B. Masing
+\paper The tropical and zonotopal geometry of periodic timetables
+\jour Discrete Comput. Geom.
+\vol 73 \yr 2025 \pages 719--763 \endbib
+
+\bib{ct}
+\by M. Cucuringu \and H. Tyagi
+\paper Provably robust estimation of modulo 1 samples of a smooth function with applications to phase unwrapping
+\jour J. Mach. Learn. Res.
+\vol 21 \yr 2020 \issue 32 \pages 1--77 \endbib
+
+\bib{ef}
+\by M. Ettehad \and S. Foucart
+\paper Instances of computational optimal recovery: dealing with observation errors
+\jour SIAM/ASA J. Uncertain. Quantif.
+\vol 9 \yr 2021 \pages 1438--1456 \endbib
+
+\bib{flv}
+\by S. Foucart, C. Liao \and N. Veldt
+\paper On the optimal recovery of graph signals
+\book International Conference on Sampling Theory and Applications (SampTA)
+\publ IEEE \yr 2023 \pages 1--5 \endbib
+
+\bib{go}
+\by R. Graham \and K. O'Bryant
+\paper A discrete Fourier kernel and Fraenkel's tiling conjecture
+\jour Acta Arith.
+\vol 118 \yr 2005 \pages 283--304 \endbib
+
+\bib{it}
+\by K. Itoh
+\paper Analysis of the phase unwrapping algorithm
+\jour Appl. Opt.
+\vol 21 \yr 1982 \pages 2470 \endbib
+
+\bib{jlp}
+\by D. C. Jerison, L. Levine \and J. Pike
+\paper Mixing time and eigenvalues of the abelian sandpile Markov chain
+\jour Trans. Amer. Math. Soc.
+\vol 372 \yr 2019 \pages 8307--8345 \endbib
+
+\bib{man}
+\by M. Manjunath
+\paper The Laplacian lattice of a graph under a simplicial distance function
+\jour European J. Combin.
+\vol 34 \yr 2013 \pages 1051--1070 \endbib
+
+\bib{pr}
+\by G. Paquin \and C. Reutenauer
+\paper On the superimposition of Christoffel words
+\jour Theoret. Comput. Sci.
+\vol 412 \yr 2011 \pages 402--418 \endbib
+
+\bib{locorth}
+\by A. B. Sainz, T. Fritz, R. Augusiak, J. Bohr Brask, R. Chaves, A. Leverrier \and A. Ac\'in
+\paper Exploring the local orthogonality principle
+\jour Phys. Rev. A
+\vol 89 \yr 2014 \pages 032117 \endbib
+
+\bib{ss}
+\by O. Schnabel \and J. Simpson
+\paper A new approach to the Fraenkel conjecture for low $n$ values
+\jour Integers
+\vol 19 \yr 2019 \finalinfo Paper No. A43 \endbib
+
+\bib{sumi}
+\by K. Sumi
+\paper Tropical theta functions and Riemann--Roch inequality for tropical Abelian surfaces
+\jour Math. Z.
+\vol 297 \yr 2021 \pages 1329--1351 \endbib
+\end{thebibliography}
+\end{document}

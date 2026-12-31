@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the exact software release and the accompanying manuscript when using this work."
+type: software
+title: "Sharp list sizes for integer sources of a cycle potential (Lean 4 proofs and reproducibility package)"
+authors:
+  - family-names: Chen
+    given-names: Haohe
+    affiliation: "Independent Researcher, Shanghai 200336, China"
+    orcid: "https://orcid.org/0009-0007-5511-6050"
+version: "v1.0.0"
+repository-code: "https://github.com/p1us-chh/cycle-potential-list-sizes-lean4"
+license: MIT
+abstract: "The software supports the study of integer sources that fit noisy observations of a cycle potential. It includes 16 primary Lean targets, two supporting dependencies, exact Python checks and the manuscript. The results concern sharp small-error bounds, cubic growth near the critical radius, the jump at one half and related sampling questions. The MIT license covers the original software. The manuscript, figures and third-party materials retain their respective rights."
+keywords:
+  - "Lean 4"
+  - "formal verification"
+  - "inverse problems"
+  - "list decoding"
+  - "cycle graphs"
+  - "integer sources"
+  - "discrete potential theory"
